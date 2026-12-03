@@ -1,0 +1,37 @@
+{
+  "name": "magpie-agent-fui",
+  "version": "0.1.0",
+  "description": "Magpie agent plugin for FUI (Fufucode): choose a Magpie model on the Agents page and write FUI's root settings.json",
+  "author": "iron-water",
+  "type": "module",
+  "files": [
+    "fui.agent.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "magpie-agent",
+    "fui",
+    "fufucode",
+    "fumocode",
+    "llm-gateway",
+    "windows"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iron-water/magpie-agent-fui.git"
+  },
+  "homepage": "https://github.com/iron-water/magpie-agent-fui#readme",
+  "bugs": {
+    "url": "https://github.com/iron-water/magpie-agent-fui/issues"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "magpie": {
+    "agent": "./fui.agent.js"
+  }
+}

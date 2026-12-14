@@ -11,7 +11,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)))
 test("package declares the unified fufu-magpie connect-only agent plugin, icon, and entry file", () => {
   const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
   assert.equal(manifest.name, "fufu-magpie")
-  assert.equal(manifest.version, "0.3.1")
+  assert.equal(manifest.version, "0.3.2")
   assert.equal(manifest.type, "module")
   assert.equal(manifest.main, undefined)
   assert.equal(manifest.exports, undefined)
@@ -30,13 +30,13 @@ test("agent and manifest expose a valid inline JPEG data URI icon within Magpie 
   assert.equal(raw[2], 0xff)
 })
 
-test("agent metadata configures connect-only wiring over Fufucode shared settings", () => {
+test("agent metadata configures connect-only wiring over FuFuCode shared settings", () => {
   assert.equal(agent.id, "fufucode")
-  assert.equal(agent.name, "Fufucode")
+  assert.equal(agent.name, "FuFuCode")
   assert.deepEqual(agent.aliases, ["fui", "fufu", "fumo", "fufucode-app"])
   assert.equal(agent.bin, "fufucode")
-  assert.equal(agent.dir, "$LOCALAPPDATA/Fufucode")
-  assert.equal(agent.config, "$LOCALAPPDATA/Fufucode/settings.json")
+  assert.equal(agent.dir, "$LOCALAPPDATA/FuFuCode")
+  assert.equal(agent.config, "$LOCALAPPDATA/FuFuCode/settings.json")
   assert.equal(agent.format, "json")
   assert.equal(agent.model, undefined)
   assert.equal(agent.startup, undefined)
@@ -49,7 +49,11 @@ test("agent metadata configures connect-only wiring over Fufucode shared setting
   assert.equal(agent.settings[0].default, "off")
   assert.deepEqual(
     agent.settings[0].options.map((o) => o.value),
-    ["off", "low", "medium", "high", "xhigh", "max"]
+    ["off", "minimal", "low", "medium", "high", "xhigh", "max", "ultra", "persistent"]
+  )
+  assert.deepEqual(
+    agent.settings[0].options.find((o) => o.value === "persistent")?.labels,
+    { zh: "持续", "zh-TW": "持續" }
   )
 })
 
